@@ -12,6 +12,8 @@ let data = !hosted && fs.existsSync('data.json')
   ? JSON.parse(fs.readFileSync('data.json','utf8'))
   : require('./catalog.json')
 app.use(express.static('public'))
+// Hosts that serve public assets separately can still reach the storefront.
+app.get('/', (_, res) => res.redirect(302, '/index.html'))
 app.get('/api',(_,r)=>r.set('Cache-Control','no-store').json({...data,readOnly:hosted}))
 app.get('/api/gallery',require('./gallery'))
 app.use('/api',(q,r,next)=>!hosted&&key&&q.get('Authorization')==='Bearer '+key?next():r.sendStatus(401))
