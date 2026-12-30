@@ -1,0 +1,15 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dessert Passion | Cakes & Bakes</title><link rel=stylesheet href="/style.css">
+<header id="home"><a class="brand" href="#home"><i data-lucide="cake-slice"></i>Dessert Passion</a>
+<nav><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
+<div class=tools><button aria-label="Favorites" onclick="favorites()"><i data-lucide=heart></i></button><button aria-label="Shopping bag" onclick="bagView()"><i data-lucide=shopping-bag></i><b id=count>0</b></button><button class=mobile aria-label="Toggle navigation" onclick="document.querySelector('nav').classList.toggle('open')"><i data-lucide=menu></i></button></div></header>
+<main><section class=hero><img src=/hero.webp alt="Strawberry and mascarpone celebration cake"><div class=copy>
+<small>Pure veg bakery</small>
+<h1>Dessert<br><em>Passion</em><svg viewBox="0 0 70 70" aria-hidden=true><path d="M20 60 Q-9 6 12 6 Q25 4 27 31 C61 -18 89 27 20 60 L17 65"/></svg></h1>
+<p id=intro></p><a class=cta href="#menu">Explore Menu <i data-lucide=arrow-down></i></a></div></section>
+<section id=menu><div class=row><h2>Our Menu</h2><label class=search><i data-lucide=search></i><input type=search placeholder="Search desserts..." aria-label="Search desserts" id=query></label></div>
+<div id=filters></div><div id=matches aria-live=polite></div><div id=grid></div><button class="cta more" hidden id=moreItems onclick="limit+=16;render()">Show more designs</button></section>
+<section id=about><h2>About Us</h2><p id=story></p></section><section id="social"><div class="row"><h2>On Instagram</h2><a class="cta" href="https://www.instagram.com/_dessert.passion/" target="_blank" rel="noopener">@_dessert.passion ↗</a></div><div id="feed"></div><button class="cta more" id="browse" hidden>Browse Instagram collection</button><div id="collection" hidden><div class="row"><input type="search" id="look" placeholder="Find a design or year" aria-label="Search Instagram collection"><select aria-label="Collection category" id="kind"></select></div><p id="found" aria-live="polite"></p><div id="photos"></div><button class="cta more" id="nextPhotos">Show more posts</button></div></section></main>
+<footer id=contact><h2>Contact</h2><div id=details></div><button onclick="owner()">Owner login</button></footer>
+<dialog><button class=close aria-label=Close onclick="this.parentElement.close()">×</button><div id=panel></div></dialog>
+<script src=/lucide.min.js></script><script src=/app.js></script></html>
+

@@ -1,0 +1,16 @@
+node_modules/
+.env*
+.vercel/
+owner-key.txt
+data.json*
+public/uploads/
+*.log
+/archive/
+/original-previews/
+/before-full-import.json
+/sample-backup.json
+/*.jpg
+/*.txt
+/*.cjs
+/public/*.png
+/public/[0-9].webp
